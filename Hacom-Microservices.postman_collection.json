@@ -1,0 +1,244 @@
+{
+	"info": {
+		"_postman_id": "hacom-microservices-collection",
+		"name": "Hacom Microservices API",
+		"description": "Colección esencial para probar los microservicios de Hacom",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Order Service API",
+			"item": [
+				{
+					"name": "Get Order Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{orderServiceUrl}}/api/orders/{{orderId}}/status",
+							"host": [
+								"{{orderServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"{{orderId}}",
+								"status"
+							]
+						},
+						"description": "Obtener el estado de un pedido específico"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Orders Count",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{orderServiceUrl}}/api/orders/count?startDate={{startDate}}&endDate={{endDate}}",
+							"host": [
+								"{{orderServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"count"
+							],
+							"query": [
+								{
+									"key": "startDate",
+									"value": "{{startDate}}",
+									"description": "Fecha inicio (ej: 2025-01-01T00:00:00Z)"
+								},
+								{
+									"key": "endDate",
+									"value": "{{endDate}}",
+									"description": "Fecha fin (ej: 2025-12-31T23:59:59Z)"
+								}
+							]
+						},
+						"description": "Obtener el conteo de pedidos en un rango de fechas"
+					},
+					"response": []
+				},
+				{
+					"name": "Order Service Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{orderServiceUrl}}/actuator/health",
+							"host": [
+								"{{orderServiceUrl}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						},
+						"description": "Verificar el estado de salud del Order Service"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints principales del Order Service"
+		},
+		{
+			"name": "SMS Service API",
+			"item": [
+				{
+					"name": "Send SMS",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{smsServiceUrl}}/api/sms/send?phoneNumber={{phoneNumber}}&message={{message}}",
+							"host": [
+								"{{smsServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"sms",
+								"send"
+							],
+							"query": [
+								{
+									"key": "phoneNumber",
+									"value": "{{phoneNumber}}"
+								},
+								{
+									"key": "message",
+									"value": "{{message}}"
+								}
+							]
+						},
+						"description": "Enviar SMS"
+					},
+					"response": []
+				},
+				{
+					"name": "Test SMS",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{smsServiceUrl}}/api/sms/test",
+							"host": [
+								"{{smsServiceUrl}}"
+							],
+							"path": [
+								"api",
+								"sms",
+								"test"
+							]
+						},
+						"description": "Probar la funcionalidad de SMS"
+					},
+					"response": []
+				},
+				{
+					"name": "SMS Service Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{smsServiceUrl}}/actuator/health",
+							"host": [
+								"{{smsServiceUrl}}"
+							],
+							"path": [
+								"actuator",
+								"health"
+							]
+						},
+						"description": "Verificar el estado de salud del SMS Service"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints principales del SMS Service"
+		},
+		{
+			"name": "Monitoring",
+			"item": [
+				{
+					"name": "Order Service Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{orderServiceUrl}}/actuator/prometheus",
+							"host": [
+								"{{orderServiceUrl}}"
+							],
+							"path": [
+								"actuator",
+								"prometheus"
+							]
+						},
+						"description": "Métricas de Prometheus del Order Service"
+					},
+					"response": []
+				},
+				{
+					"name": "SMS Service Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{smsServiceUrl}}/actuator/prometheus",
+							"host": [
+								"{{smsServiceUrl}}"
+							],
+							"path": [
+								"actuator",
+								"prometheus"
+							]
+						},
+						"description": "Métricas de Prometheus del SMS Service"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints de monitoreo y métricas"
+		}
+	],
+	"variable": [
+		{
+			"key": "orderServiceUrl",
+			"value": "http://localhost:9898",
+			"type": "string"
+		},
+		{
+			"key": "smsServiceUrl",
+			"value": "http://localhost:9899",
+			"type": "string"
+		},
+		{
+			"key": "orderId",
+			"value": "ORD-001",
+			"type": "string"
+		},
+		{
+			"key": "phoneNumber",
+			"value": "+1234567890",
+			"type": "string"
+		},
+		{
+			"key": "message",
+			"value": "Test SMS from Hacom",
+			"type": "string"
+		},
+		{
+			"key": "startDate",
+			"value": "2025-01-01T00:00:00Z",
+			"type": "string"
+		},
+		{
+			"key": "endDate",
+			"value": "2025-12-31T23:59:59Z",
+			"type": "string"
+		}
+	]
+}

@@ -1,0 +1,43 @@
+# SMS Service Configuration
+smsPort: 9899
+
+spring:
+  application:
+    name: hacom-sms-service
+  main:
+    web-application-type: reactive
+
+server:
+  port: 9899
+
+# SMPP SMS configuration
+smpp:
+  host: localhost
+  port: 2775
+  systemId: smpp_user
+  password: smpp_pass
+  systemType: SMPP
+  interfaceVersion: 0x34
+  bindType: BIND_TRANSCEIVER
+  timeout: 5000
+  reconnectInterval: 5000
+
+# Spring Actuator configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+    prometheus:
+      enabled: true
+
+# Logging configuration
+logging:
+  level:
+    com.hacom: INFO
+    org.springframework: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

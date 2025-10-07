@@ -1,0 +1,51 @@
+Configuration:
+  status: WARN
+  monitorInterval: 30
+  
+  Appenders:
+    Console:
+      name: Console
+      target: SYSTEM_OUT
+      PatternLayout:
+        pattern: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"
+    
+    File:
+      name: File
+      fileName: logs/hacom-application.log
+      PatternLayout:
+        pattern: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%t] %-5level %logger{36} - %msg%n"
+      Policies:
+        TimeBasedTriggeringPolicy:
+          interval: 1
+          modulate: true
+        SizeBasedTriggeringPolicy:
+          size: 10MB
+      DefaultRolloverStrategy:
+        max: 10
+        compressionLevel: 9
+  
+  Loggers:
+    com.hacom:
+      level: INFO
+      additivity: false
+      AppenderRef:
+        - ref: Console
+        - ref: File
+    
+    org.springframework.data.mongodb:
+      level: WARN
+      additivity: false
+      AppenderRef:
+        - ref: Console
+    
+    reactor.netty:
+      level: WARN
+      additivity: false
+      AppenderRef:
+        - ref: Console
+    
+    root:
+      level: INFO
+      AppenderRef:
+        - ref: Console
+        - ref: File

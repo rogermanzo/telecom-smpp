@@ -1,0 +1,26 @@
+Configuration:
+  status: WARN
+  appenders:
+    Console:
+      name: Console
+      target: SYSTEM_OUT
+      PatternLayout:
+        pattern: "%d{yyyy-MM-dd HH:mm:ss} [%t] %-5level %logger{36} - %msg%n"
+  
+  loggers:
+    com.hacom.sms:
+      level: INFO
+      additivity: false
+      appender-ref:
+        - ref: Console
+    
+    org.springframework:
+      level: INFO
+      additivity: false
+      appender-ref:
+        - ref: Console
+    
+    root:
+      level: INFO
+      appender-ref:
+        - ref: Console

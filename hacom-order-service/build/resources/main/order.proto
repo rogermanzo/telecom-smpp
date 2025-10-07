@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package com.hacom.order;
+
+option java_package = "com.hacom.grpc.order";
+option java_outer_classname = "OrderProto";
+
+// Order service definition
+service OrderService {
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+}
+
+// Request message for creating an order
+message CreateOrderRequest {
+  string order_id = 1;
+  string client_id = 2;
+  string client_phone = 3;
+  repeated OrderItem items = 4;
+}
+
+// Order item message
+message OrderItem {
+  string item_id = 1;
+  string item_name = 2;
+  int32 quantity = 3;
+  double price = 4;
+}
+
+// Response message for creating an order
+message CreateOrderResponse {
+  string order_id = 1;
+  OrderStatus status = 2;
+  string message = 3;
+}
+
+// Order status enumeration
+enum OrderStatus {
+  PENDING = 0;
+  CONFIRMED = 1;
+  PROCESSING = 2;
+  SHIPPED = 3;
+  DELIVERED = 4;
+  CANCELLED = 5;
+}

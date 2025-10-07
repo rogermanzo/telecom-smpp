@@ -1,0 +1,44 @@
+# Custom configuration variables (REQUIRED FOR EVALUATION)
+mongodbDatabase: exampleDb
+mongodbUri: "mongodb://admin:password123@localhost:27017/exampleDb?authSource=admin"
+apiPort: 9898
+
+spring:
+  application:
+    name: hacom-order-service
+  data:
+    mongodb:
+      uri: ${mongodbUri}
+      auto-index-creation: true
+
+server:
+  port: ${apiPort}
+
+# gRPC configuration
+grpc:
+  server:
+    port: 9091
+
+# SMPP SMS configuration
+smpp:
+  host: localhost
+  port: 2775
+  systemId: smpp_user
+  password: smpp_pass
+  systemType: SMPP
+  interfaceVersion: 0x34
+  bindType: BIND_TRANSCEIVER
+  timeout: 5000
+  reconnectInterval: 5000
+
+# Spring Actuator configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+    prometheus:
+      enabled: true

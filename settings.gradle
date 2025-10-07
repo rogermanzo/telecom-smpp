@@ -1,0 +1,4 @@
+rootProject.name = 'hacom-microservices'
+
+include 'hacom-order-service'
+include 'hacom-sms-service'
